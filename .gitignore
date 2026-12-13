@@ -1,0 +1,16 @@
+# Allow-list policy: ignore everything, then un-ignore only the public tree.
+# This keeps vendor binaries, decompiled code, device dumps, scratch scripts
+# and personal paths out of the repo by default.
+/*
+!/.gitignore
+!/README.md
+!/LICENSE
+!/requirements.txt
+!/g12face/
+!/docs/
+!/examples/
+
+# Within the allowed dirs, still drop caches and build output.
+__pycache__/
+*.pyc
+/out/
